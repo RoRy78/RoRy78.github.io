@@ -1,0 +1,98 @@
+html {
+    background-color: rgb(220, 181, 255);
+    color: white;
+    /* évite la barre de défilement horizontale pendant les animations */
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+}
+
+/* Titres */
+h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 4em;
+    text-align: center;
+    width: fit-content;
+    padding: 10px;
+    background-color: #ffffff;
+    color: black;
+    border-radius: 100px;
+    padding: 20px 50px 20px 50px;
+    margin: auto;
+    border: 20px ridge;
+    border-color: gold;
+}
+
+h2 {
+    font-size: 3em;
+    margin: 10px;
+}
+
+h3 {
+    font-size: 2em;
+}
+
+/* Apparition au défilement */
+.slidein {
+    animation: 3s slide-animation linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% entry 100%;
+}
+
+@keyframes slide-animation {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+/* Animations au chargement */
+p {
+    margin: 20px;
+}
+.container {
+    border: solid;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0 20px;
+    background-color: black;
+}
+
+.slide-left {
+    animation: linear both slide-in-left;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+
+}
+
+.slide-right {
+    text-align: end;
+    animation: linear both slide-in-right;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+
+}
+
+/* Arrive de la droite, avec un petit rebond */
+@keyframes slide-in-left {
+    0%   { translate: 100vw 0; }
+    /* 90%  { translate: 0 0; }
+    95%  { translate: 1vw 0; } */
+    100% { translate: 0 0; }
+}
+
+/* Arrive de la gauche, avec un petit rebond */
+@keyframes slide-in-right {
+    0%   { translate: -100vw 0; }
+    /* 90%  { translate: 0 0; }
+    95%  { translate: -1vw 0; } */
+    100% { translate: 0 0; }
+}
