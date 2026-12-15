@@ -9,6 +9,13 @@ body {
     overflow-x: clip;
 }
 
+a {
+    text-decoration: none;
+    border: none;
+    color: #ffffff;
+
+}
+
 /* Titres */
 h1 {
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -32,6 +39,7 @@ h2 {
 
 h3 {
     font-size: 2em;
+    margin: 0;
 }
 
 /* Apparition au défilement */
@@ -55,15 +63,30 @@ h3 {
 
 
 /* Animations au chargement */
-p {
-    margin: 20px;
-}
+
+
 .container {
     border: solid;
     padding: 20px;
     border-radius: 20px;
-    margin: 20px 0 20px;
+    margin: 20px 10vw 20px 10vw;
     background-color: black;
+    display: flow-root;
+}
+
+.container >img {
+    width: 20vw;
+    height: auto;
+}
+
+.slide-left > .container > img {
+    margin-left: 20px;
+    float: right;
+}
+
+.slide-right > .container > img {
+    margin-right: 20px;
+    float: left;
 }
 
 .slide-left {
@@ -95,4 +118,92 @@ p {
     /* 90%  { translate: 0 0; }
     95%  { translate: -1vw 0; } */
     100% { translate: 0 0; }
+}
+
+/* Transition */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Variables animables */
+@property --r {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --p {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+/* Custom animations */
+/* Spin */
+
+:root:active-view-transition-type(spin)::view-transition-new(root) {
+    animation: spin-in 1s ease-out both;
+}
+@keyframes spin-in {
+    from { transform: rotate(-180deg) scale(0); opacity: 0; }
+    to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* Star */
+
+:root:active-view-transition-type(star)::view-transition-new(root) {
+    animation: star-grow 1.2s ease-in both;
+    clip-path: polygon(
+        50% calc(50% - var(--r)),
+        calc(50% + var(--r) * .225) calc(50% - var(--r) * .309),
+        calc(50% + var(--r) * .951) calc(50% - var(--r) * .309),
+        calc(50% + var(--r) * .363) calc(50% + var(--r) * .118),
+        calc(50% + var(--r) * .588) calc(50% + var(--r) * .809),
+        50% calc(50% + var(--r) * .382),
+        calc(50% - var(--r) * .588) calc(50% + var(--r) * .809),
+        calc(50% - var(--r) * .363) calc(50% + var(--r) * .118),
+        calc(50% - var(--r) * .951) calc(50% - var(--r) * .309),
+        calc(50% - var(--r) * .225) calc(50% - var(--r) * .309)
+    );
+}
+@keyframes star-grow {
+    from { --r: 0vmax; }
+    to   { --r: 180vmax; }
+}
+
+/* Zoom */
+
+:root:active-view-transition-type(zoom)::view-transition-old(root) {
+    animation: zoom-out-old 0.8s ease-in both;
+    z-index: 2;
+}
+:root:active-view-transition-type(zoom)::view-transition-new(root) {
+    animation: zoom-in-new 0.8s ease-out both;
+    z-index: 1;
+}
+@keyframes zoom-out-old {
+    to { transform: scale(5); opacity: 0; }
+}
+@keyframes zoom-in-new {
+    from { transform: scale(0.8); opacity: 0; }
+}
+
+/* Default */
+/* Blinds */
+
+::view-transition-new(root) {
+    animation: blinds 1s ease-in-out both;
+    mask-image: repeating-linear-gradient(
+        90deg, #000 0, #000 var(--p), transparent var(--p), transparent 10%
+    );
+}
+@keyframes blinds {
+    from { --p: 0%; }
+    to   { --p: 10%; }
 }

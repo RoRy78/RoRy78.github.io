@@ -1,0 +1,127 @@
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Variables animables */
+@property --r {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --p {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+/* ⭐ Étoile qui grandit */
+.star > ::view-transition-new(root) {
+    animation: star-grow 1.2s ease-in both;
+    clip-path: polygon(
+        50% calc(50% - var(--r)),
+        calc(50% + var(--r) * .225) calc(50% - var(--r) * .309),
+        calc(50% + var(--r) * .951) calc(50% - var(--r) * .309),
+        calc(50% + var(--r) * .363) calc(50% + var(--r) * .118),
+        calc(50% + var(--r) * .588) calc(50% + var(--r) * .809),
+        50% calc(50% + var(--r) * .382),
+        calc(50% - var(--r) * .588) calc(50% + var(--r) * .809),
+        calc(50% - var(--r) * .363) calc(50% + var(--r) * .118),
+        calc(50% - var(--r) * .951) calc(50% - var(--r) * .309),
+        calc(50% - var(--r) * .225) calc(50% - var(--r) * .309)
+    );
+}
+@keyframes star-grow {
+    from { --r: 0vmax; }
+    to   { --r: 180vmax; }
+}
+
+/* ⭕ Iris (cercle qui s'ouvre) */
+:root:active-view-transition-type(iris)::view-transition-new(root) {
+    animation: iris 1s ease-in-out both;
+}
+@keyframes iris {
+    from { clip-path: circle(0% at 50% 50%); }
+    to   { clip-path: circle(75% at 50% 50%); }
+}
+
+/* ◆ Losange */
+:root:active-view-transition-type(diamond)::view-transition-new(root) {
+    animation: diamond 1s ease-in both;
+}
+@keyframes diamond {
+    from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+    to   { clip-path: polygon(50% -50%, 150% 50%, 50% 150%, -50% 50%); }
+}
+
+/* 🚪 Portes qui s'ouvrent (depuis le centre, horizontal) */
+:root:active-view-transition-type(doors)::view-transition-new(root) {
+    animation: doors 0.9s ease-in-out both;
+}
+@keyframes doors {
+    from { clip-path: inset(0 50% 0 50%); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* ➡️ Balayage (wipe) avec bord adouci */
+:root:active-view-transition-type(wipe)::view-transition-new(root) {
+    animation: wipe 1s linear both;
+    mask-image: linear-gradient(90deg, #000 calc(var(--p) - 15%), transparent var(--p));
+    mask-size: 100% 100%;
+}
+@keyframes wipe {
+    from { --p: 0%; }
+    to   { --p: 115%; }
+}
+
+/* 📚 Volets (store vénitien) */
+:root:active-view-transition-type(blinds)::view-transition-new(root) {
+    animation: blinds 1s ease-in-out both;
+    mask-image: repeating-linear-gradient(
+        90deg, #000 0, #000 var(--p), transparent var(--p), transparent 10%
+    );
+}
+@keyframes blinds {
+    from { --p: 0%; }
+    to   { --p: 10%; }
+}
+
+/* 🔍 Zoom avant : l'ancienne page grossit et s'efface, la nouvelle apparaît dessous */
+:root:active-view-transition-type(zoom)::view-transition-old(root) {
+    animation: zoom-out-old 0.8s ease-in both;
+    z-index: 2;
+}
+:root:active-view-transition-type(zoom)::view-transition-new(root) {
+    animation: zoom-in-new 0.8s ease-out both;
+    z-index: 1;
+}
+@keyframes zoom-out-old {
+    to { transform: scale(5); opacity: 0; }
+}
+@keyframes zoom-in-new {
+    from { transform: scale(0.8); opacity: 0; }
+}
+
+/* 🌀 Tourbillon */
+:root:active-view-transition-type(spin)::view-transition-new(root) {
+    animation: spin-in 1s ease-out both;
+}
+@keyframes spin-in {
+    from { transform: rotate(-180deg) scale(0); opacity: 0; }
+    to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* ⬆️ Push : l'ancienne page sort, la nouvelle entre (style diaporama) */
+:root:active-view-transition-type(push)::view-transition-old(root) {
+    animation: push-out 0.6s ease-in-out both;
+}
+:root:active-view-transition-type(push)::view-transition-new(root) {
+    animation: push-in 0.6s ease-in-out both;
+}
+@keyframes push-out { to   { transform: translateX(-100%); } }
+@keyframes push-in  { from { transform: translateX(100%); } }
