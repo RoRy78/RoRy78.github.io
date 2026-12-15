@@ -1,11 +1,16 @@
 html {
-    background-color: rgb(220, 181, 255);
-    color: white;
-    /* évite la barre de défilement horizontale pendant les animations */
-    overflow-x: clip;
-}
+    --s: 4vw;      /* taille d'une tuile */
+    --b: calc(var(--s)/20);     /* épaisseur du contour (la moitié de ce qui sera visible entre deux carrés) */
+    --c1: #abcfad; /* interieur */     
+    --c2: #f7f7f7; /* contour */     
 
-body {
+    background:
+        linear-gradient(var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
+        linear-gradient(90deg, var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
+        var(--c1);
+    background-size: calc(var(--s)) calc(var(--s));
+
+    color: white;
     overflow-x: clip;
 }
 
@@ -61,17 +66,14 @@ h3 {
     }
 }
 
-
-/* Animations au chargement */
-
-
 .container {
     border: solid;
     padding: 20px;
     border-radius: 20px;
     margin: 20px 10vw 20px 10vw;
-    background-color: black;
+    background-color: rgba(180, 230, 253, 0.496);
     display: flow-root;
+    backdrop-filter: blur(4px);
 }
 
 .container >img {
@@ -89,6 +91,7 @@ h3 {
     float: left;
 }
 
+/* Animations au chargement */
 .slide-left {
     animation: linear both slide-in-left;
     animation-timeline: view();
@@ -144,57 +147,7 @@ h3 {
     initial-value: 0%;
 }
 
-/* Custom animations */
-/* Spin */
-
-:root:active-view-transition-type(spin)::view-transition-new(root) {
-    animation: spin-in 1s ease-out both;
-}
-@keyframes spin-in {
-    from { transform: rotate(-180deg) scale(0); opacity: 0; }
-    to   { transform: rotate(0) scale(1); opacity: 1; }
-}
-
-/* Star */
-
-:root:active-view-transition-type(star)::view-transition-new(root) {
-    animation: star-grow 1.2s ease-in both;
-    clip-path: polygon(
-        50% calc(50% - var(--r)),
-        calc(50% + var(--r) * .225) calc(50% - var(--r) * .309),
-        calc(50% + var(--r) * .951) calc(50% - var(--r) * .309),
-        calc(50% + var(--r) * .363) calc(50% + var(--r) * .118),
-        calc(50% + var(--r) * .588) calc(50% + var(--r) * .809),
-        50% calc(50% + var(--r) * .382),
-        calc(50% - var(--r) * .588) calc(50% + var(--r) * .809),
-        calc(50% - var(--r) * .363) calc(50% + var(--r) * .118),
-        calc(50% - var(--r) * .951) calc(50% - var(--r) * .309),
-        calc(50% - var(--r) * .225) calc(50% - var(--r) * .309)
-    );
-}
-@keyframes star-grow {
-    from { --r: 0vmax; }
-    to   { --r: 180vmax; }
-}
-
-/* Zoom */
-
-:root:active-view-transition-type(zoom)::view-transition-old(root) {
-    animation: zoom-out-old 0.8s ease-in both;
-    z-index: 2;
-}
-:root:active-view-transition-type(zoom)::view-transition-new(root) {
-    animation: zoom-in-new 0.8s ease-out both;
-    z-index: 1;
-}
-@keyframes zoom-out-old {
-    to { transform: scale(5); opacity: 0; }
-}
-@keyframes zoom-in-new {
-    from { transform: scale(0.8); opacity: 0; }
-}
-
-/* Default */
+/* Custom animation */
 /* Blinds */
 
 ::view-transition-new(root) {
