@@ -1,8 +1,10 @@
 html {
-    --s: 4vw;      /* taille d'une tuile */
+    --nTuile: 50;
+    --s: calc(100vw/var(--nTuile));      /* taille d'une tuile */
     --b: calc(var(--s)/20);     /* épaisseur du contour (la moitié de ce qui sera visible entre deux carrés) */
     --c1: #abcfad; /* interieur */     
-    --c2: #f7f7f7; /* contour */     
+    --c2: #f7f7f7; /* contour */    
+    --trou: #d2ffd4; 
 
     background:
         linear-gradient(var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
@@ -10,15 +12,29 @@ html {
         var(--c1);
     background-size: calc(var(--s)) calc(var(--s));
 
-    color: white;
     overflow-x: clip;
+}
+
+body {
+    margin: 0;
+}
+
+/* Conteneur invisible : seul lui est arrondi, son contenu garde sa taille naturelle */
+.snap {
+    box-sizing: border-box;
+    display: flex;   /* contient les marges de l'enfant, qui comptent dans la hauteur */
+    align-items: center;
+}
+
+@supports (height: calc-size(auto, size)) {
+    .snap {
+        height: calc-size(auto, round(up, size, var(--s)));
+    }
 }
 
 a {
     text-decoration: none;
-    border: none;
-    color: #ffffff;
-
+    color: black ;
 }
 
 /* Titres */
@@ -29,10 +45,10 @@ h1 {
     width: fit-content;
     padding: 10px;
     background-color: #ffffff;
-    color: black;
     border-radius: 100px;
     padding: 20px 50px 20px 50px;
     margin: auto;
+    margin-top: 20px;
     border: 20px ridge;
     border-color: gold;
 }
@@ -66,12 +82,43 @@ h3 {
     }
 }
 
-.container {
+.mur {
+    display: grid;
+    grid-template-columns: repeat(var(--nTuile), var(--s));  /* 1 colonne = 1 tuile */
+    row-gap: var(--s);        /* exactement 1 case entre deux rangées */
+    align-items: start;       /* chaque conteneur garde sa propre hauteur */
+    margin-block: var(--s);
+}
+
+.tileContainer {
+    box-sizing: border-box;
+    background: var(--trou);
+    padding: 20px;
+    box-shadow: inset 0 0 40px #0006;
     border: solid;
+    margin: 0;                /* l'espacement est géré par la grille */
+
+    /* conversion en nombre entier de colonnes */
+    --col: round(down, var(--x, 10) * var(--nTuile) / 100, 1);
+    --span: round(down, var(--w, 80) * var(--nTuile) / 100 , 1);
+    --margin: round(down, var(--dy, 0) * var(--nTuile) / 100 , 1);
+
+    /* grid-column attend un entier : on ajoute 1 car les colonnes commencent à 1 */
+    grid-column: calc(var(--col) + 1) / span var(--span);
+    margin-top: calc(var(--margin) * var(--s));
+}
+
+@supports (height: calc-size(auto, size)) {
+    .tileContainer {
+        height: calc-size(auto, round(up, size, var(--s)));
+    }
+}
+
+.container {
     padding: 20px;
     border-radius: 20px;
     margin: 20px 10vw 20px 10vw;
-    background-color: rgba(180, 230, 253, 0.496);
+    background-color: rgba(180, 230, 253, 0.5);
     display: flow-root;
     backdrop-filter: blur(4px);
 }
@@ -79,6 +126,7 @@ h3 {
 .container >img {
     width: 20vw;
     height: auto;
+    border-radius: 10px;
 }
 
 .slide-left > .container > img {
@@ -142,9 +190,9 @@ h3 {
     initial-value: 0px;
 }
 @property --p {
-    syntax: '<percentage>';
+    syntax: '<length>';
     inherits: false;
-    initial-value: 0%;
+    initial-value: 0px;
 }
 
 /* Custom animation */
@@ -153,10 +201,16 @@ h3 {
 ::view-transition-new(root) {
     animation: blinds 1s ease-in-out both;
     mask-image: repeating-linear-gradient(
-        90deg, #000 0, #000 var(--p), transparent var(--p), transparent 10%
+        90deg,
+        #000 0,
+        #000 var(--p),
+        transparent var(--p),
+        transparent var(--s)
     );
+    mask-size: 100% 100%;
 }
+
 @keyframes blinds {
-    from { --p: 0%; }
-    to   { --p: 10%; }
+    from { --p: 0px; }
+    to   { --p: var(--s); }
 }
