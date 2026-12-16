@@ -91,23 +91,33 @@ h3 {
 }
 
 .tileContainer {
-    box-sizing: border-box;
-    /* background: var(--trou); */
-    /* background:
-        linear-gradient(var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
-        linear-gradient(90deg, var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
-        var(--c1);
-    background-size: calc(var(--s)) calc(var(--s)); */
-    padding: 20px;
-    box-shadow: inset 0 0 40px #0006;
-    margin: 0;                /* l'espacement est géré par la grille */
+    --d: calc(var(--s) * 0.8);
 
     /* conversion en nombre entier de colonnes */
     --col: round(down, var(--x, 10) * var(--nTuile) / 100, 1);
-    --span: round(down, var(--w, 80) * var(--nTuile) / 100 , 1);
-    --margin: round(down, var(--dy, 0) * var(--nTuile) / 100 , 1);
+    --span: round(down, var(--w, 80) * var(--nTuile) / 100, 1);
+    --margin: round(down, var(--dy, 0) * var(--nTuile) / 100, 1);
 
-    /* grid-column attend un entier : on ajoute 1 car les colonnes commencent à 1 */
+    /* taille d'une tuile du fond */
+    --tile: calc((var(--span) * var(--s) - 2 * var(--d)) / (var(--span)));
+
+    box-sizing: border-box;
+    border: var(--d) solid var(--c1);
+    border-top: 0;                     /* le fond touche le haut du conteneur */
+    border-bottom-color: #7fa583;
+    margin: 0;
+    padding: 0;
+    box-shadow: inset 0 0 40px #0006;
+
+    background:
+        linear-gradient(var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
+        linear-gradient(90deg, var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
+        var(--c1);
+    background-size: var(--tile) var(--tile);
+    background-position: left bottom;
+
+    height: calc(var(--rows) * var(--tile) + var(--d));
+
     grid-column: calc(var(--col) + 1) / span var(--span);
     margin-top: calc(var(--margin) * var(--s));
 }
