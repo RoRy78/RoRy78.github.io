@@ -92,10 +92,14 @@ h3 {
 
 .tileContainer {
     box-sizing: border-box;
-    background: var(--trou);
+    /* background: var(--trou); */
+    /* background:
+        linear-gradient(var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
+        linear-gradient(90deg, var(--c2) var(--b), transparent 0 calc(100% - var(--b)), var(--c2) 0),
+        var(--c1);
+    background-size: calc(var(--s)) calc(var(--s)); */
     padding: 20px;
     box-shadow: inset 0 0 40px #0006;
-    border: solid;
     margin: 0;                /* l'espacement est géré par la grille */
 
     /* conversion en nombre entier de colonnes */
